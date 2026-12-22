@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>アルゴ・カード伝 〜手札5枚の探索整列と計算量バトル〜</title>
+    <link rel="stylesheet" href="./lego-base.css">
+    <link rel="stylesheet" href="./lego-pixel-world.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header class="ac-hud">
+        <div class="ac-stat"><span>HERO HP</span><strong id="hud-hp">100</strong></div>
+        <div class="ac-stat"><span>BOSSES</span><strong id="hud-kills">0/3</strong></div>
+        <div class="ac-stat"><span>TURN</span><strong id="hud-turn">1</strong></div>
+        <div class="ac-tools">
+            <button type="button" class="ac-btn" onclick="toraModal.open()">📘 虎の巻</button>
+            <button type="button" id="btn-audio" class="ac-btn" onclick="toggleAudio()">🔇 OFF</button>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <section id="screen-title" class="screen active">
+            <div class="ac-box">
+                <div class="ac-sub">情報I・第4章 // 5-CARD ALGORITHM &amp; COMPLEXITY BATTLE</div>
+                <h1>アルゴ・カード伝 〜手札5枚の探索整列と計算量バトル〜</h1>
+                <div class="hero-banner-wrap"><img src="./hero_banner.jpg" alt="アルゴ・カード伝 看板イラスト" class="hero-banner-img"></div>
+                <p class="ac-lead">手札5枚のカード（上＝計算量コスト星／下＝属性漢字）から最適アルゴリズムを切って、3体のボスを撃破しよう！</p>
+                <div class="ac-mutter"><strong>塩むすび拳士：</strong>「手札に探索も整列も揃ったむす…二分探索は整列済みじゃないと使えないのが最大の罠むす…」</div>
+                <div class="ac-actions">
+                    <button type="button" id="btn-start" class="ac-btn primary ac-pulse" onclick="startApp()">▶ カード道場へ出撃！</button>
+                    <button type="button" class="ac-btn" onclick="toraModal.open()">📘 虎の巻（図解）</button>
+                    <button type="button" class="ac-btn" onclick="startAtStage(4)">📝 共通テスト演習(6問)</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-play" class="screen">
+            <nav class="st-tabs" aria-label="道場ステージ">
+                <button type="button" class="st-tab active" data-st="1" onclick="switchStage(1)">1. 5枚カード戦</button>
+                <button type="button" class="st-tab" data-st="2" onclick="switchStage(2)">2. 探索回数比較</button>
+                <button type="button" class="st-tab" data-st="3" onclick="switchStage(3)">3. 整列トレース</button>
+                <button type="button" class="st-tab" data-st="4" onclick="switchStage(4)">4. 共テ演習(6問)</button>
+            </nav>
+
+            <!-- S1: 手札5枚カードバトル -->
+            <div id="stage-1" class="stage-pane active">
+                <div class="ac-box">
+                    <div class="stage-head">
+                        <h2>🃏 S1：手札5枚カードバトル（コスト星＆属性漢字）</h2>
+                        <span class="st-badge" id="badge-s1">撃破 0/3</span>
+                    </div>
+                    <div class="arena-wrap">
+                        <canvas id="card-arena-cv" width="560" height="150"></canvas>
+                        <div class="cutin-bar" id="cutin-bar"></div>
+                    </div>
+                    <div class="enemy-prompt" id="s1-prompt">お題を読み込み中…</div>
+                    <div class="hand-row" id="s1-hand"></div>
+                    <div class="ac-mutter mini" id="s1-msg">上部の「★コスト（計算量）」と下部の属性を見て最適カードを選ぶむす！</div>
+                    <div class="stage-footer">
+                        <button type="button" class="ac-btn primary" onclick="switchStage(2)">次へ：S2 線形 vs 二分探索比較 ▶</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S2: 線形 vs 二分探索 最大比較回数ラボ -->
+            <div id="stage-2" class="stage-pane">
+                <div class="ac-box">
+                    <div class="stage-head">
+                        <h2>⚡ S2：線形探索 vs 二分探索・最大比較回数ラボ</h2>
+                        <span class="st-badge" id="badge-s2">未クリア</span>
+                    </div>
+                    <div class="n-btns">
+                        <button type="button" class="ac-btn" onclick="setN(8)">n = 8</button>
+                        <button type="button" class="ac-btn" onclick="setN(16)">n = 16</button>
+                        <button type="button" class="ac-btn" onclick="setN(64)">n = 64</button>
+                        <button type="button" id="btn-n-1024" class="ac-btn primary" onclick="setN(1024)">n = 1024</button>
+                    </div>
+                    <div id="s2-chart" class="chart-box"></div>
+                    <div id="s2-check" class="chk-card"></div>
+                    <div class="stage-footer">
+                        <button type="button" class="ac-btn" onclick="switchStage(1)">◀ S1</button>
+                        <button type="button" class="ac-btn primary" onclick="switchStage(3)">次へ：S3 3大整列トレース ▶</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S3: 3大整列 1周目トレース対決 -->
+            <div id="stage-3" class="stage-pane">
+                <div class="ac-box">
+                    <div class="stage-head">
+                        <h2>🔄 S3：配列 [5, 2, 4, 1] 1周目トレース対決</h2>
+                        <span class="st-badge" id="badge-s3">未クリア</span>
+                    </div>
+                    <div class="sort-demo-grid">
+                        <div class="demo-card"><strong>バブルソート</strong><div>右から最小を泡のように運ぶ</div><div class="arr-pill">[1, 5, 2, 4]</div></div>
+                        <div class="demo-card"><strong>選択ソート</strong><div>最小値1を見つけて先頭5と交換</div><div class="arr-pill">[1, 2, 4, 5]</div></div>
+                        <div class="demo-card"><strong>挿入ソート</strong><div>2番目(2)を先頭列[5]へ挿入</div><div class="arr-pill">[2, 5, 4, 1]</div></div>
+                    </div>
+                    <div id="s3-checks" class="check-grid"></div>
+                    <div class="stage-footer">
+                        <button type="button" class="ac-btn" onclick="switchStage(2)">◀ S2</button>
+                        <button type="button" class="ac-btn primary" onclick="switchStage(4)">次へ：S4 共テ演習(6問) ▶</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S4: 共通テスト実戦演習(6問) -->
+            <div id="stage-4" class="stage-pane">
+                <div class="ac-box">
+                    <div class="stage-head">
+                        <h2>📝 S4：共通テスト実戦演習（全6問・図解＆絞込ガイド）</h2>
+                        <span class="st-badge" id="badge-s4">0 / 6 問</span>
+                    </div>
+                    <p class="ac-lead">全6問すべて中立SVG図解付き・<code>💡 絞込ガイド</code>（誤答2択カット＆理由）対応！</p>
+                    <div id="quiz-list"></div>
+                    <div class="ac-actions" style="margin-top:12px;">
+                        <button type="button" id="btn-finish-game" class="ac-btn primary" onclick="showClear()">🏆 道場制覇＆あいことば</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-clear" class="screen">
+            <div class="ac-box">
+                <h2>🏆 ALGORITHM CARD MASTER!! 全ボス撃破！</h2>
+                <div class="hero-banner-wrap clear-banner"><img src="./hero_banner.jpg" alt="アルゴ・カード伝 クリア記念バナー" class="hero-banner-img"></div>
+                <div class="clear-stats">
+                    <div class="c-stat"><span>撃破ボス</span><strong id="clear-kills">0/3</strong></div>
+                    <div class="c-stat"><span>残HP</span><strong id="clear-hp">100</strong></div>
+                    <div class="c-stat"><span>共テ演習</span><strong id="clear-quiz">0/6</strong></div>
+                </div>
+                <div class="ac-mutter"><strong>塩むすび拳士：</strong>「手札さばき完璧むす…海苔が湿気る前にラップに包まれて14時間爆睡するむす…」</div>
+                <div id="passcode-slot"></div>
+                <div class="ac-actions" style="margin-top:12px;">
+                    <button type="button" class="ac-btn primary" onclick="switchStage(4); showScreen('screen-play');">📝 演習を見直す</button>
+                    <button type="button" class="ac-btn" onclick="restartApp()">🔁 タイトルへ戻る</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>window.LEGO_ENHANCE_CFG = {"bgmTheme":"boss","guides":{"stage-1":{"text":"お題の条件（未整列／整列済／交換回数など）に合う最適カードを5枚から選ぼう！","target":"#s1-hand"},"stage-2":{"text":"n=8〜1024を切り替えて、線形探索と二分探索の比較回数の差を体感しよう！","target":"#btn-n-1024"},"stage-3":{"text":"3つの整列アルゴリズムの1周目後の配列を比べてチェック問題に答えよう！","target":"#s3-checks"},"stage-4":{"text":"図解付き6問に挑戦！右下の「忍術公式 → { } DNCL罠」も便利だよ！","target":"#quiz-list"}}};</script>
+    <script src="./lego-audio.js"></script>
+    <script src="./lego-ui.js"></script>
+    <script src="./lego-pixel-world.js"></script>
+    <script src="./lego-calc.js"></script>
+    <script src="./lego-ninjutsu.js"></script>
+    <script src="./main.js"></script>
+    <script src="./lego-review.js"></script>
+</body>
+</html>
