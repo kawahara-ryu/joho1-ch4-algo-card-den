@@ -158,7 +158,24 @@ const quizDataRaw = [
     {
         title: 'Q1. 二分探索の前提条件',
         text: '図の配列に対して二分探索を正しく行うために必須となる条件はどれか。',
-        svg: '<svg viewBox="0 0 380 54" width="100%" style="max-width:380px;"><rect x="24" y="12" width="52" height="30" fill="#1E293B" stroke="#38BDF8"/><text x="50" y="31" fill="#FFF" font-size="11" text-anchor="middle">12</text><rect x="80" y="12" width="52" height="30" fill="#1E293B" stroke="#38BDF8"/><text x="106" y="31" fill="#FFF" font-size="11" text-anchor="middle">25</text><rect x="136" y="12" width="52" height="30" fill="#1E293B" stroke="#FACC15"/><text x="162" y="31" fill="#FEF08A" font-size="11" text-anchor="middle">40</text><rect x="192" y="12" width="52" height="30" fill="#1E293B" stroke="#38BDF8"/><text x="218" y="31" fill="#FFF" font-size="11" text-anchor="middle">58</text><rect x="248" y="12" width="52" height="30" fill="#1E293B" stroke="#38BDF8"/><text x="274" y="31" fill="#FFF" font-size="11" text-anchor="middle">73</text><rect x="304" y="12" width="52" height="30" fill="#1E293B" stroke="#38BDF8"/><text x="330" y="31" fill="#FFF" font-size="11" text-anchor="middle">91</text></svg>',
+        guideHint: '中央の値と比べて「右か左か」を捨てるためには、配列がどんな状態である必要があるかな？',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📊 図1：二分探索で使う配列の並び方</div>
+        <div class="mock-vis-svg-box">
+            <svg viewBox="0 0 560 100" role="img" aria-label="探索に用いる配列Aの比較イメージ">
+                <rect x="0" y="0" width="560" height="100" rx="6" fill="#0B152B"/>
+                <g font-family="Consolas, monospace" font-weight="bold" text-anchor="middle">
+                    <rect x="28" y="24" width="76" height="44" rx="6" fill="#1E293B" stroke="#38BDF8" stroke-width="1.8"/><text x="66" y="51" fill="#FFF" font-size="16">12</text>
+                    <rect x="114" y="24" width="76" height="44" rx="6" fill="#1E293B" stroke="#38BDF8" stroke-width="1.8"/><text x="152" y="51" fill="#FFF" font-size="16">25</text>
+                    <rect x="200" y="24" width="76" height="44" rx="6" fill="#78350F" stroke="#FACC15" stroke-width="2"/><text x="238" y="51" fill="#FEF08A" font-size="16">40</text>
+                    <rect x="286" y="24" width="76" height="44" rx="6" fill="#1E293B" stroke="#38BDF8" stroke-width="1.8"/><text x="324" y="51" fill="#FFF" font-size="16">58</text>
+                    <rect x="372" y="24" width="76" height="44" rx="6" fill="#1E293B" stroke="#38BDF8" stroke-width="1.8"/><text x="410" y="51" fill="#FFF" font-size="16">73</text>
+                    <rect x="458" y="24" width="76" height="44" rx="6" fill="#1E293B" stroke="#38BDF8" stroke-width="1.8"/><text x="496" y="51" fill="#FFF" font-size="16">91</text>
+                </g>
+                <text x="280" y="88" fill="#7DD3FC" font-size="11" font-weight="bold" text-anchor="middle">← 中央値(40)と比較して片側をまるごと捨てるために必要な並びの特徴は？</text>
+            </svg>
+        </div>
+    </div>`,
         opts: ['データ件数が偶数である', 'データが整列済みである', '全ての数値が負の整数だ', '同じ値が半分含まれる'],
         ans: 1, exp: '二分探索は中央値と比較して半分を捨てるため、データが昇順または降順に整列されていることが必須です。',
         elimReasons: {
@@ -170,7 +187,16 @@ const quizDataRaw = [
     {
         title: 'Q2. 1000件の二分探索の最大回数',
         text: '図のように整列済みの1000件から二分探索で値を探すとき、最大比較回数に最も近いものはどれか。',
-        svg: '<svg viewBox="0 0 380 54" width="100%" style="max-width:380px;"><rect x="20" y="14" width="340" height="24" rx="4" fill="#1E293B" stroke="#38BDF8"/><text x="190" y="30" fill="#FEF08A" font-size="10" font-family="Consolas" text-anchor="middle">1000 → 500 → 250 → 125 → ... → 1</text></svg>',
+        guideHint: '2¹⁰ ＝ 1,024 を思い出してみよう！毎回半分にすると10回でいくつになるかな？',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📋 表2：二分探索の残り候補数の減り方（初期 1,000件）</div>
+        <table class="mock-tbl">
+            <thead><tr><th>回数</th><th>1回</th><th>2回</th><th>3回</th><th>4回</th><th>5回</th><th>…</th><th>10回</th></tr></thead>
+            <tbody>
+                <tr><th>残候補</th><td>500</td><td>250</td><td>125</td><td>63</td><td>32</td><td>…</td><td class="q-blank" data-reveal="1件以下">［ ？ ］</td></tr>
+            </tbody>
+        </table>
+    </div>`,
         opts: ['約 10回', '約 100回', '約 500回', '約 1000回'],
         ans: 0, exp: '2の10乗が 1024 なので、毎回半分に絞れば1000件でも最大10回程度で見つかります。',
         elimReasons: {
@@ -182,7 +208,19 @@ const quizDataRaw = [
     {
         title: 'Q3. バブルソートの比較回数',
         text: '図の要素数 <code>n = 4</code> の配列で、単純交換法（バブルソート）の比較回数は何回か。',
-        svg: '<svg viewBox="0 0 380 52" width="100%" style="max-width:380px;"><text x="190" y="31" fill="#FEF08A" font-size="12" font-family="Consolas" text-anchor="middle">[ 5, 2, 4, 1 ]  →  3回 + 2回 + 1回</text></svg>',
+        guideHint: '公式 n × (n - 1) ÷ 2 に n = 4 を入れても、表の 3 + 2 + 1 を足しても同じ答えになるよ！',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📋 表3：要素数 n = 4 のバブルソート比較回数</div>
+        <table class="mock-tbl">
+            <thead><tr><th>周目</th><th>確定する位置</th><th>隣同士の比較回数</th></tr></thead>
+            <tbody>
+                <tr><td>1周目</td><td>末尾（3番）</td><td>3回</td></tr>
+                <tr><td>2周目</td><td>2番</td><td>2回</td></tr>
+                <tr><td>3周目</td><td>1番</td><td>1回</td></tr>
+                <tr><th>合計</th><th>全整列完了</th><th class="q-blank" data-reveal="6回">［ ？ ］</th></tr>
+            </tbody>
+        </table>
+    </div>`,
         opts: ['4回', '6回', '8回', '16回'],
         ans: 1, exp: 'n × (n - 1) ÷ 2 = 4 × 3 ÷ 2 = 6回（3 + 2 + 1）です。',
         elimReasons: {
@@ -194,7 +232,32 @@ const quizDataRaw = [
     {
         title: 'Q4. 選択ソートの1周目',
         text: '図の配列 <code>[5, 2, 4, 1]</code> を昇順の選択ソートで1周した直後の並びはどれか。',
-        svg: '<svg viewBox="0 0 380 52" width="100%" style="max-width:380px;"><text x="190" y="31" fill="#93C5FD" font-size="12" font-family="Consolas" text-anchor="middle">先頭[5] ↔ 最小[1] を1回交換！</text></svg>',
+        guideHint: '未整列部分（全体）から一番小さい値を探し出し、先頭の 5 とだけ入れ替えよう！他の2つは動かないよ。',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📊 図4 ＆ 表4：配列 [5, 2, 4, 1] の選択ソート1周目ワーク</div>
+        <div class="mock-vis-svg-box">
+            <svg viewBox="0 0 560 98" role="img" aria-label="初期配列5,2,4,1と位置番号">
+                <rect x="0" y="0" width="560" height="98" rx="6" fill="#0B152B"/>
+                <g font-family="Consolas, monospace" font-weight="bold" text-anchor="middle">
+                    <text x="118" y="22" fill="#93C5FD" font-size="10">index 0（先頭）</text>
+                    <text x="224" y="22" fill="#94A3B8" font-size="10">index 1</text>
+                    <text x="330" y="22" fill="#94A3B8" font-size="10">index 2</text>
+                    <text x="436" y="22" fill="#94A3B8" font-size="10">index 3</text>
+                    <rect x="76" y="30" width="84" height="44" rx="7" fill="#78350F" stroke="#FACC15" stroke-width="2"/><text x="118" y="57" fill="#FEF08A" font-size="18">5</text>
+                    <rect x="182" y="30" width="84" height="44" rx="7" fill="#1E293B" stroke="#475569" stroke-width="1.6"/><text x="224" y="57" fill="#CBD5E1" font-size="18">2</text>
+                    <rect x="288" y="30" width="84" height="44" rx="7" fill="#1E293B" stroke="#475569" stroke-width="1.6"/><text x="330" y="57" fill="#CBD5E1" font-size="18">4</text>
+                    <rect x="394" y="30" width="84" height="44" rx="7" fill="#1E293B" stroke="#475569" stroke-width="1.6"/><text x="436" y="57" fill="#CBD5E1" font-size="18">1</text>
+                </g>
+                <text x="280" y="90" fill="#CBD5E1" font-size="10.5" text-anchor="middle">選択ソート：未整列範囲の最小値を見つけ、先頭要素と1回だけ入れ替える</text>
+            </svg>
+        </div>
+        <table class="mock-tbl" style="margin-top:6px;">
+            <thead><tr><th>項目</th><th>index 0</th><th>index 1</th><th>index 2</th><th>index 3</th></tr></thead>
+            <tbody>
+                <tr><td>1周目後</td><td class="q-blank" data-reveal="1">［ ？ ］</td><td class="q-blank" data-reveal="2">［ ？ ］</td><td class="q-blank" data-reveal="4">［ ？ ］</td><td class="q-blank" data-reveal="5">［ ？ ］</td></tr>
+            </tbody>
+        </table>
+    </div>`,
         opts: ['[1, 2, 4, 5]', '[2, 5, 4, 1]', '[5, 4, 2, 1]', '[2, 4, 1, 5]'],
         ans: 0, exp: '未整列部分から最小値 1 を探し、先頭の 5 と入れ替えるため [1, 2, 4, 5] になります。',
         elimReasons: {
@@ -205,8 +268,18 @@ const quizDataRaw = [
     },
     {
         title: 'Q5. 二分探索の無限ループ防止',
+        conceptCard: {"img": "./card_binary_loop.jpg", "title": "🔁 1コマ図解：+1 を忘れると永遠に終わらない！", "caption": "中央 chuo は確認済み！hidari = chuo のままだとハムスター回し車みたいに無限ループになるよ。"},
+        miniLab: {"type": "dncl-step", "steps": [{"line": 1, "vars": {"hidari": "0", "migi": "5", "chuo": "2"}, "note": "target > A[2] が真になった！"}, {"line": 2, "vars": {"hidari": "3", "migi": "5", "chuo": "4"}, "note": "chuo+1=3 へ進めるから範囲が必ず縮む ✓"}]},
         text: '図の二分探索の分岐で、<code>target &gt; A[chuo]</code> のとき正しい更新はどれか。',
-        svg: '<svg viewBox="0 0 380 52" width="100%" style="max-width:380px;"><text x="190" y="31" fill="#FDE047" font-size="11" font-family="Consolas" text-anchor="middle">hidari ... [chuo] ... migi</text></svg>',
+        guideHint: 'chuo はもう調べ終わっているので「+ 0」だと同じ場所を永遠に調べてしまうよ！右端のどれを更新するかも確認しよう。',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📋 プログラム5：二分探索の右半分絞り込み</div>
+        <div class="mock-dncl">
+            <div class="mock-dncl-head">二分探索の更新処理（DNCL）</div>
+            <pre class="mock-dncl-body"><span class="mock-ln">01</span><span class="kw">もし</span> target &gt; A[chuo] <span class="kw">ならば</span>:
+<span class="mock-ln">02</span>  <span class="blank" data-reveal="hidari = chuo + 1">［ ？ ］</span>  <span class="cmt"># 中央chuoは確認済</span></pre>
+        </div>
+    </div>`,
         opts: ['hidari = chuo + 1', 'hidari = chuo + 0', 'migi = chuo + 100', 'chuo = hidari * 2'],
         ans: 0, exp: '中央値より大きいなら右半分だけを調べるため hidari = chuo + 1 にします。+1 を忘れると無限ループの恐れがあります。',
         elimReasons: {
@@ -218,7 +291,19 @@ const quizDataRaw = [
     {
         title: 'Q6. アルゴリズムの計算量比較',
         text: '図のとおりデータ数 <code>n</code> が10倍になったとき、処理回数がおよそ100倍になるものはどれか。',
-        svg: '<svg viewBox="0 0 380 54" width="100%" style="max-width:380px;"><text x="190" y="31" fill="#FCA5A5" font-size="11" font-family="Consolas" text-anchor="middle">n → 10n のとき 計算量 100倍 (O(n²))</text></svg>',
+        guideHint: '10 の 2乗（10 × 10）が 100！二重ループ構造を持つ処理を選ぼう。',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📋 表6：データ数 n が10倍になった時の処理回数の増え方</div>
+        <table class="mock-tbl">
+            <thead><tr><th>アルゴリズム種別</th><th>計算量の目安</th><th>n が 10倍のとき</th></tr></thead>
+            <tbody>
+                <tr><td>定数処理</td><td>O(1)</td><td>約 1倍</td></tr>
+                <tr><td>二分探索</td><td>O(log n)</td><td>わずかに増加</td></tr>
+                <tr><td>線形探索</td><td>O(n)</td><td>約 10倍</td></tr>
+                <tr><td>二重ループ整列</td><td>O(n²)</td><td class="q-blank" data-reveal="約 100倍">［ ？ ］</td></tr>
+            </tbody>
+        </table>
+    </div>`,
         opts: ['1回だけ確認する定数処理', '二重ループのバブルソート', '先頭から探す単純線形探索', '半分ずつ絞っていく二分探索'],
         ans: 1, exp: 'バブルソートなど二重ループの整列法は n の2乗に比例するため、n が10倍になると約100倍かかります。',
         elimReasons: {
